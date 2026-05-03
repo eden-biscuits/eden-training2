@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)file:///Users/edenslezin/Downloads/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Eden Training">
+  <meta name="theme-color" content="#1a1a1a">
+  <title>Eden Training Log</title>
+  <link rel="manifest" href="file:///Users/edenslezin/Downloads/manifest.json">
+  <link rel="apple-touch-icon" href="file:///Users/edenslezin/Downloads/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link href="./Eden Training Log_files/css2" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #f5f0e8; font-family: 'Barlow', sans-serif; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --cream: #f5f0e8;
+      --white: #ffffff;
+      --border: #e8e0d4;
+      --soft: #f8f5f0;
+      --dark: #1a1a1a;
+      --orange: #e85d04;
+      --green: #2d6a4f;
+      --blue: #0077b6;
+      --red: #c1121f;
+      --gray: #aaaaaa;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    input, textarea, button { font-family: 'Barlow', sans-serif; }
+    input[type=range] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; outline: none; cursor: pointer; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 2px solid white; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+    input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+    textarea { resize: none; }
+    #app { max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+    .header {
+      background: var(--dark);
+      padding: calc(var(--safe-top) + 16px) 20px 16px;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .header-inner { display: flex; justify-content: space-between; align-items: flex-start; }
+    .header-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 26px; color: #fff; text-transform: uppercase; }
+    .header-title span { color: var(--orange); }
+    .header-sub { font-size: 11px; color: #555; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+    .days-out-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 40px; color: var(--orange); line-height: 1; text-align: right; }
+    .days-out-label { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 1px; text-align: right; }
+    .tabs { display: flex; background: var(--white); border-bottom: 2px solid var(--border); position: sticky; top: calc(var(--safe-top) + 78px); z-index: 40; }
+    .tab { flex: 1; padding: 12px 8px; border: none; cursor: pointer; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; transition: all 0.15s; }
+    .tab.active { background: var(--orange); color: #fff; }
+    .tab.inactive { background: var(--white); color: var(--gray); }
+    .content { flex: 1; padding: 20px 20px calc(var(--safe-bottom) + 20px); }
+    .card { background: var(--white); border-radius: 14px; padding: 16px; margin-bottom: 16px; border: 2px solid var(--border); }
+    .section-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; color: var(--dark); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .field-label { font-size: 10px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 3px; }
+    .field-input { display: flex; align-items: center; background: var(--soft); border-radius: 8px; padding: 7px 10px; }
+    .field-input input { background: none; border: none; outline: none; font-size: 15px; font-weight: 600; color: var(--dark); width: 100%; font-family: 'Barlow', sans-serif; }
+    .field-unit { font-size: 10px; color: #ccc; white-space: nowrap; }
+    .hrv-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .hrv-btn { flex: 1; padding: 7px 4px; border-radius: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 12px; text-transform: uppercase; cursor: pointer; transition: all 0.15s; }
+    .slider-row { margin-bottom: 12px; }
+    .slider-top { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .slider-label { font-size: 10px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; }
+    .slider-value { font-size: 14px; font-weight: 700; }
+    .workout-card { background: var(--white); border-radius: 12px; margin-bottom: 10px; overflow: hidden; transition: box-shadow 0.2s; }
+    .workout-header { display: flex; align-items: center; padding: 12px 14px; gap: 10px; cursor: pointer; }
+    .check-btn { width: 28px; height: 28px; border-radius: 50%; border-width: 2px; border-style: solid; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; color: #fff; transition: all 0.15s; }
+    .workout-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; color: var(--dark); text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+    .subtype-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; }
+    .workout-meta { font-size: 11px; color: var(--gray); margin-top: 2px; }
+    .workout-score-display { text-align: right; flex-shrink: 0; }
+    .workout-score-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 24px; line-height: 1; }
+    .workout-score-label { font-size: 9px; color: #ccc; text-transform: uppercase; }
+    .expand-btn { background: none; border: none; cursor: pointer; color: #ccc; font-size: 16px; padding: 0 4px; flex-shrink: 0; }
+    .workout-details { padding: 0 14px 14px; border-top: 1px solid #f0ece4; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; margin-bottom: 12px; }
+    .detail-input { background: var(--soft); border-radius: 8px; padding: 6px 8px; display: flex; align-items: center; }
+    .detail-input input { background: none; border: none; outline: none; font-size: 14px; font-weight: 600; color: var(--dark); width: 100%; font-family: 'Barlow', sans-serif; }
+    .detail-unit { font-size: 10px; color: #ccc; }
+    .score-row { margin-bottom: 10px; }
+    .score-top { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .notes-area { width: 100%; background: var(--soft); border: none; border-radius: 8px; padding: 8px 10px; font-size: 13px; color: var(--dark); outline: none; line-height: 1.6; font-family: 'Barlow', sans-serif; }
+    .date-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .nav-btn { background: var(--white); border: 2px solid var(--border); border-radius: 8px; width: 38px; height: 38px; cursor: pointer; font-size: 20px; color: #666; display: flex; align-items: center; justify-content: center; }
+    .date-center { text-align: center; }
+    .date-str { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; color: var(--dark); text-transform: uppercase; }
+    .today-badge { font-size: 10px; color: var(--orange); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+    .history-card { background: var(--white); border-radius: 12px; padding: 14px 16px; cursor: pointer; border: 2px solid var(--border); margin-bottom: 10px; }
+    .history-top { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .history-day { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; color: var(--dark); text-transform: uppercase; }
+    .history-date { font-size: 11px; color: var(--gray); }
+    .history-avg { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 24px; color: var(--orange); line-height: 1; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .stat-card { background: var(--white); border-radius: 12px; padding: 14px 16px; border: 2px solid var(--border); }
+    .stat-label { font-size: 10px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .stat-value { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 32px; line-height: 1; }
+    .stat-unit { font-size: 12px; color: #ccc; margin-left: 2px; }
+    .breakdown-card { background: var(--white); border-radius: 14px; padding: 16px; margin-bottom: 16px; border: 2px solid var(--border); }
+    .breakdown-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .pip-row { display: flex; gap: 3px; margin-top: 3px; }
+    .pip { width: 12px; height: 8px; border-radius: 2px; }
+    .paste-block { background: var(--dark); border-radius: 14px; padding: 16px; }
+    .paste-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 12px; color: var(--orange); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .paste-text { font-size: 11px; color: #888; white-space: pre-wrap; line-height: 1.7; font-family: monospace; }
+    .saved-toast { background: var(--green); color: #fff; border-radius: 10px; padding: 10px 16px; text-align: center; font-size: 13px; font-weight: 600; margin-top: 8px; }
+    .empty-state { text-align: center; padding: 40px 0; color: #bbb; font-size: 14px; line-height: 2; }
+    .workouts-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; color: var(--dark); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+<div id="app">
+    <div class="header">
+      <div class="header-inner">
+        <div>
+          <div class="header-title">Eden <span>Training</span></div>
+          <div class="header-sub">Long Beach Legacy · Jul 19</div>
+        </div>
+        <div>
+          <div class="days-out-num">77</div>
+          <div class="days-out-label">days out</div>
+        </div>
+      </div>
+    </div>
+    <div class="tabs">
+      
+        <button class="tab active" onclick="setView(&#39;today&#39;)">Today</button>
+      
+        <button class="tab inactive" onclick="setView(&#39;history&#39;)">History</button>
+      
+        <button class="tab inactive" onclick="setView(&#39;summary&#39;)">Summary</button>
+      
+    </div><div style="overflow-y:auto;flex:1">
+    <div class="content">
+      <div class="date-nav">
+        <button class="nav-btn" onclick="navigate(-1)">‹</button>
+        <div class="date-center">
+          <div class="date-str">Sunday, May 3</div>
+          <div class="today-badge">Today</div>
+        </div>
+        <button class="nav-btn" onclick="navigate(1)">›</button>
+      </div>
+      
+    <div class="card">
+      <div class="section-title">🫀 Daily Wellness</div>
+      <div class="grid-2">
+        
+          <div>
+            <label class="field-label">Sleep Hrs</label>
+            <div class="field-input">
+              <input type="number" value="" placeholder="8" oninput="updateField(&#39;sleepHours&#39;,this.value)">
+              <span class="field-unit">h</span>
+            </div>
+          </div>
+        
+          <div>
+            <label class="field-label">Sleep Score</label>
+            <div class="field-input">
+              <input type="number" value="" placeholder="87" oninput="updateField(&#39;sleepScore&#39;,this.value)">
+              <span class="field-unit">/100</span>
+            </div>
+          </div>
+        
+          <div>
+            <label class="field-label">HRV</label>
+            <div class="field-input">
+              <input type="number" value="" placeholder="65" oninput="updateField(&#39;hrv&#39;,this.value)">
+              <span class="field-unit">ms</span>
+            </div>
+          </div>
+        
+          <div>
+            <label class="field-label">Resting HR</label>
+            <div class="field-input">
+              <input type="number" value="" placeholder="48" oninput="updateField(&#39;restingHR&#39;,this.value)">
+              <span class="field-unit">bpm</span>
+            </div>
+          </div>
+        
+      </div>
+      <div style="margin-bottom:14px">
+        <label class="field-label" style="margin-bottom:6px;display:block">HRV Trend</label>
+        <div class="hrv-row">
+          
+            <button class="hrv-btn" onclick="updateField(&#39;hrvTrend&#39;,&#39;rising&#39;)" style="border:2px solid #e8e0d4;background:#f8f5f0;color:#999">↑ Rising</button>
+          
+            <button class="hrv-btn" onclick="updateField(&#39;hrvTrend&#39;,&#39;stable&#39;)" style="border:2px solid #e85d04;background:#e85d04;color:#fff">→ Stable</button>
+          
+            <button class="hrv-btn" onclick="updateField(&#39;hrvTrend&#39;,&#39;falling&#39;)" style="border:2px solid #e8e0d4;background:#f8f5f0;color:#999">↓ Falling</button>
+          
+        </div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="slider-label">Energy Level</span>
+          <span class="slider-value" style="color:#0077b6">7/10</span>
+        </div>
+        <input type="range" min="1" max="10" value="7" style="width:100%;accent-color:#0077b6;background:linear-gradient(to right,#0077b6 66.66666666666666%,#e8e0d4 66.66666666666666%)" oninput="updateField(&#39;energyLevel&#39;,parseInt(this.value))">
+      </div>
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="slider-label">Knee Status</span>
+          <span class="slider-value" style="color:#2d6a4f">7/10</span>
+        </div>
+        <input type="range" min="1" max="10" value="7" style="width:100%;accent-color:#2d6a4f;background:linear-gradient(to right,#2d6a4f 66.66666666666666%,#e8e0d4 66.66666666666666%)" oninput="updateField(&#39;kneeStatus&#39;,parseInt(this.value))">
+      </div>
+    </div>
+      <div>
+        <div class="workouts-title">🏅 Sunday's Workouts</div>
+        
+    <div class="workout-card" style="border:2px solid #e8e0d4">
+      <div class="workout-header">
+        <button class="check-btn" style="border-color:#e85d04;background:transparent" onclick="toggleComplete(0)"></button>
+        <div style="flex:1">
+          <div class="workout-name">
+            <span>🚴</span>
+            <span>Bike</span>
+            <span class="subtype-badge" style="background:#e85d0420;color:#e85d04">Long</span>
+          </div>
+          
+        </div>
+        
+        <button class="expand-btn" onclick="toggleWorkout(0)">▼</button>
+      </div>
+      
+    </div>
+    <div class="workout-card" style="border:2px solid #e8e0d4">
+      <div class="workout-header">
+        <button class="check-btn" style="border-color:#2d6a4f;background:transparent" onclick="toggleComplete(1)"></button>
+        <div style="flex:1">
+          <div class="workout-name">
+            <span>🏃</span>
+            <span>Run</span>
+            <span class="subtype-badge" style="background:#2d6a4f20;color:#2d6a4f">Progression</span>
+          </div>
+          
+        </div>
+        
+        <button class="expand-btn" onclick="toggleWorkout(1)">▼</button>
+      </div>
+      
+    </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="section-title">📝 Notes</div>
+        <textarea class="notes-area" rows="3" placeholder="Overall day notes — knee, nutrition, race prep, Biscuits status 🐱..." oninput="updateField(&#39;notes&#39;,this.value)"></textarea>
+      </div>
+      
+    </div></div></div>
+
+<script>
+const STORAGE_KEY = 'eden-training-v1';
+
+const SCHEDULE = {
+  0: [{type:'Bike',sub:'Long',e:'🚴',c:'#e85d04'},{type:'Run',sub:'Progression',e:'🏃',c:'#2d6a4f'}],
+  1: [{type:'Run',sub:'Interval',e:'🏃',c:'#2d6a4f'},{type:'Swim',sub:'Interval',e:'🏊',c:'#0077b6'}],
+  2: [{type:'Bike',sub:'Race Pace',e:'🚴',c:'#e85d04'},{type:'Run',sub:'Progression',e:'🏃',c:'#2d6a4f'}],
+  3: [{type:'Bike',sub:'Easy',e:'🚴',c:'#e85d04'}],
+  4: [{type:'Swim',sub:'Race Pace',e:'🏊',c:'#0077b6'},{type:'Bike',sub:'Moderate',e:'🚴',c:'#e85d04'},{type:'Run',sub:'Race Pace',e:'🏃',c:'#2d6a4f'}],
+  5: [{type:'Swim',sub:'Long',e:'🏊',c:'#0077b6'},{type:'Bike',sub:'Intervals',e:'🚴',c:'#e85d04'}],
+  6: [{type:'Run',sub:'Long',e:'🏃',c:'#2d6a4f'}],
+};
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+function todayStr() { return new Date().toISOString().split('T')[0]; }
+function getDOW(d) { return new Date(d+'T12:00:00').getDay(); }
+function fmtDate(d) { return new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}); }
+function fmtShort(d) { return new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); }
+function daysOut() {
+  const r = new Date('2026-07-19'), t = new Date(); t.setHours(0,0,0,0);
+  return Math.ceil((r-t)/86400000);
+}
+function makeEntry(d) {
+  const s = SCHEDULE[getDOW(d)]||[];
+  return { date:d, sleepHours:'', sleepScore:'', hrv:'', hrvTrend:'stable', restingHR:'', energyLevel:7, kneeStatus:7, notes:'',
+    workouts: s.map(x=>({...x, duration:'', distance:'', pace:'', score:7, completed:false, notes:''})) };
+}
+function scoreColor(s) { return s>=8?'#2d6a4f':s>=5?'#e85d04':'#c1121f'; }
+function loadData() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}'); } catch(e){ return {}; } }
+function saveData(d) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); } catch(e){} }
+
+// State
+let state = {
+  entries: loadData(),
+  currentDate: todayStr(),
+  view: 'today',
+  expandedWorkouts: {},
+  saved: false,
+  savedTimer: null,
+};
+
+function getEntry(d) { return state.entries[d] || makeEntry(d); }
+
+function update(changes) {
+  const entry = { ...getEntry(state.currentDate), ...changes };
+  state.entries = { ...state.entries, [state.currentDate]: entry };
+  saveData(state.entries);
+  showSaved();
+  render();
+}
+
+function updateWorkout(i, w) {
+  const workouts = getEntry(state.currentDate).workouts.map((wk,idx)=>idx===i?w:wk);
+  update({ workouts });
+}
+
+function showSaved() {
+  state.saved = true;
+  if(state.savedTimer) clearTimeout(state.savedTimer);
+  state.savedTimer = setTimeout(()=>{ state.saved=false; render(); }, 1800);
+}
+
+function navigate(dir) {
+  const d = new Date(state.currentDate+'T12:00:00');
+  d.setDate(d.getDate()+dir);
+  state.currentDate = d.toISOString().split('T')[0];
+  state.expandedWorkouts = {};
+  render();
+}
+
+function toggleWorkout(i) {
+  state.expandedWorkouts[i] = !state.expandedWorkouts[i];
+  render();
+}
+
+// Render functions
+function renderHeader() {
+  return `
+    <div class="header">
+      <div class="header-inner">
+        <div>
+          <div class="header-title">Eden <span>Training</span></div>
+          <div class="header-sub">Long Beach Legacy · Jul 19</div>
+        </div>
+        <div>
+          <div class="days-out-num">${daysOut()}</div>
+          <div class="days-out-label">days out</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderTabs() {
+  return `
+    <div class="tabs">
+      ${[['today','Today'],['history','History'],['summary','Summary']].map(([id,label])=>`
+        <button class="tab ${state.view===id?'active':'inactive'}" onclick="setView('${id}')">${label}</button>
+      `).join('')}
+    </div>`;
+}
+
+function renderWellness(entry) {
+  const kc = entry.kneeStatus>=7?'#2d6a4f':entry.kneeStatus>=4?'#e85d04':'#c1121f';
+  return `
+    <div class="card">
+      <div class="section-title">🫀 Daily Wellness</div>
+      <div class="grid-2">
+        ${[['Sleep Hrs','sleepHours','8','h'],['Sleep Score','sleepScore','87','/100'],['HRV','hrv','65','ms'],['Resting HR','restingHR','48','bpm']].map(([label,key,ph,unit])=>`
+          <div>
+            <label class="field-label">${label}</label>
+            <div class="field-input">
+              <input type="number" value="${entry[key]||''}" placeholder="${ph}" oninput="updateField('${key}',this.value)" />
+              <span class="field-unit">${unit}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="margin-bottom:14px">
+        <label class="field-label" style="margin-bottom:6px;display:block">HRV Trend</label>
+        <div class="hrv-row">
+          ${[['rising','↑ Rising','#2d6a4f'],['stable','→ Stable','#e85d04'],['falling','↓ Falling','#c1121f']].map(([val,label,color])=>`
+            <button class="hrv-btn" onclick="updateField('hrvTrend','${val}')"
+              style="border:2px solid ${entry.hrvTrend===val?color:'#e8e0d4'};background:${entry.hrvTrend===val?color:'#f8f5f0'};color:${entry.hrvTrend===val?'#fff':'#999'}">${label}</button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="slider-label">Energy Level</span>
+          <span class="slider-value" style="color:#0077b6">${entry.energyLevel}/10</span>
+        </div>
+        <input type="range" min="1" max="10" value="${entry.energyLevel}"
+          style="width:100%;accent-color:#0077b6;background:linear-gradient(to right,#0077b6 ${(entry.energyLevel-1)/9*100}%,#e8e0d4 ${(entry.energyLevel-1)/9*100}%)"
+          oninput="updateField('energyLevel',parseInt(this.value))" />
+      </div>
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="slider-label">Knee Status</span>
+          <span class="slider-value" style="color:${kc}">${entry.kneeStatus}/10</span>
+        </div>
+        <input type="range" min="1" max="10" value="${entry.kneeStatus}"
+          style="width:100%;accent-color:${kc};background:linear-gradient(to right,${kc} ${(entry.kneeStatus-1)/9*100}%,#e8e0d4 ${(entry.kneeStatus-1)/9*100}%)"
+          oninput="updateField('kneeStatus',parseInt(this.value))" />
+      </div>
+    </div>`;
+}
+
+function renderWorkoutCard(w, i) {
+  const open = !!state.expandedWorkouts[i];
+  const sc = scoreColor(w.score);
+  const meta = [w.duration?w.duration+'min':'', w.distance?w.distance+'mi':'', w.pace?'@'+w.pace:''].filter(Boolean).join(' · ');
+  return `
+    <div class="workout-card" style="border:2px solid ${w.completed?w.c:'#e8e0d4'}">
+      <div class="workout-header">
+        <button class="check-btn" style="border-color:${w.c};background:${w.completed?w.c:'transparent'}"
+          onclick="toggleComplete(${i})">${w.completed?'✓':''}</button>
+        <div style="flex:1">
+          <div class="workout-name">
+            <span>${w.e}</span>
+            <span>${w.type}</span>
+            <span class="subtype-badge" style="background:${w.c}20;color:${w.c}">${w.sub}</span>
+          </div>
+          ${w.completed&&meta?`<div class="workout-meta">${meta}</div>`:''}
+        </div>
+        ${w.completed?`
+          <div class="workout-score-display">
+            <div class="workout-score-num" style="color:${sc}">${w.score}</div>
+            <div class="workout-score-label">score</div>
+          </div>`:''}
+        <button class="expand-btn" onclick="toggleWorkout(${i})">${open?'▲':'▼'}</button>
+      </div>
+      ${open?`
+        <div class="workout-details">
+          <div class="grid-3">
+            ${[['Duration','duration','60','min','number'],['Distance','distance','3.1','mi','number'],['Pace','pace','7:40','','text']].map(([label,key,ph,unit,type])=>`
+              <div>
+                <label class="field-label">${label}</label>
+                <div class="detail-input">
+                  <input type="${type}" value="${w[key]||''}" placeholder="${ph}"
+                    oninput="updateWorkoutField(${i},'${key}',this.value)" />
+                  ${unit?`<span class="detail-unit">${unit}</span>`:''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="score-row">
+            <div class="score-top">
+              <label class="field-label">Workout Score</label>
+              <span style="font-size:14px;font-weight:700;color:${sc}">${w.score}/10</span>
+            </div>
+            <input type="range" min="1" max="10" value="${w.score}"
+              style="width:100%;accent-color:${w.c};background:linear-gradient(to right,${w.c} ${(w.score-1)/9*100}%,#e8e0d4 ${(w.score-1)/9*100}%)"
+              oninput="updateWorkoutField(${i},'score',parseInt(this.value))" />
+          </div>
+          <textarea class="notes-area" rows="2" placeholder="How did it feel? Knee, pacing, highlights..."
+            oninput="updateWorkoutField(${i},'notes',this.value)">${w.notes||''}</textarea>
+        </div>`:''}
+    </div>`;
+}
+
+function renderToday() {
+  const entry = getEntry(state.currentDate);
+  const isToday = state.currentDate === todayStr();
+  return `
+    <div class="content">
+      <div class="date-nav">
+        <button class="nav-btn" onclick="navigate(-1)">‹</button>
+        <div class="date-center">
+          <div class="date-str">${fmtDate(state.currentDate)}</div>
+          ${isToday?'<div class="today-badge">Today</div>':''}
+        </div>
+        <button class="nav-btn" onclick="navigate(1)">›</button>
+      </div>
+      ${renderWellness(entry)}
+      <div>
+        <div class="workouts-title">🏅 ${DAYS[getDOW(state.currentDate)]}'s Workouts</div>
+        ${entry.workouts.map((w,i)=>renderWorkoutCard(w,i)).join('')}
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="section-title">📝 Notes</div>
+        <textarea class="notes-area" rows="3"
+          placeholder="Overall day notes — knee, nutrition, race prep, Biscuits status 🐱..."
+          oninput="updateField('notes',this.value)">${entry.notes||''}</textarea>
+      </div>
+      ${state.saved?'<div class="saved-toast">✓ Saved</div>':''}
+    </div>`;
+}
+
+function renderHistory() {
+  const dates = Object.keys(state.entries).sort((a,b)=>b.localeCompare(a));
+  const kc = (k) => k>=7?'#2d6a4f':k>=4?'#e85d04':'#c1121f';
+  return `
+    <div class="content">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;color:#aaa;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px">${dates.length} days logged</div>
+      ${dates.length===0?`<div class="empty-state">No entries yet<br>Start logging today! 🏊🚴🏃</div>`:''}
+      ${dates.map(d=>{
+        const e = state.entries[d];
+        const done = e.workouts.filter(w=>w.completed).length;
+        const total = e.workouts.length;
+        const avg = done?(e.workouts.filter(w=>w.completed).reduce((s,w)=>s+w.score,0)/done).toFixed(1):null;
+        return `
+          <div class="history-card" onclick="goToDate('${d}')">
+            <div class="history-top">
+              <div>
+                <div class="history-day">${new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'long'})}</div>
+                <div class="history-date">${new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:11px;color:#aaa">${done}/${total} done</div>
+                ${avg?`<div class="history-avg">${avg}</div>`:''}
+              </div>
+            </div>
+            <div class="tags">
+              ${e.workouts.map(w=>`
+                <span class="tag" style="background:${w.completed?w.c+'20':'#f5f0e8'};color:${w.completed?w.c:'#ccc'};${!w.completed?'text-decoration:line-through':''}">${w.e} ${w.type}</span>
+              `).join('')}
+              ${e.sleepScore?`<span class="tag" style="background:#e8f4f8;color:#0077b6">😴 ${e.sleepScore}</span>`:''}
+              ${e.kneeStatus?`<span class="tag" style="background:${kc(e.kneeStatus)}15;color:${kc(e.kneeStatus)}">🦵 ${e.kneeStatus}/10</span>`:''}
+            </div>
+          </div>`;
+      }).join('')}
+    </div>`;
+}
+
+function renderSummary() {
+  const dates = Object.keys(state.entries).sort((a,b)=>b.localeCompare(a));
+  const recent = dates.slice(0,7).map(d=>state.entries[d]);
+  const avgSleep = recent.filter(e=>e.sleepScore).length
+    ?(recent.filter(e=>e.sleepScore).reduce((s,e)=>s+Number(e.sleepScore),0)/recent.filter(e=>e.sleepScore).length).toFixed(0):'—';
+  const avgKnee = recent.filter(e=>e.kneeStatus).length
+    ?(recent.filter(e=>e.kneeStatus).reduce((s,e)=>s+Number(e.kneeStatus),0)/recent.filter(e=>e.kneeStatus).length).toFixed(1):'—';
+  const totalSess = recent.reduce((s,e)=>s+e.workouts.filter(w=>w.completed).length,0);
+  const allW = recent.flatMap(e=>e.workouts.filter(w=>w.completed));
+  const tc = allW.reduce((acc,w)=>{ if(!acc[w.type])acc[w.type]={count:0,total:0,c:w.c,e:w.e}; acc[w.type].count++; acc[w.type].total+=w.score||0; return acc; },{});
+
+  const pasteText = `EDEN TRAINING LOG — LAST 7 DAYS
+Avg Sleep: ${avgSleep} | Avg Knee: ${avgKnee}/10
+Sessions: ${totalSess} | Days to LB: ${daysOut()}
+
+${recent.map(e=>`${fmtShort(e.date)}
+  Sleep: ${e.sleepScore||'—'} | HRV: ${e.hrv||'—'} (${e.hrvTrend}) | Knee: ${e.kneeStatus}/10 | Energy: ${e.energyLevel}/10
+  ${e.workouts.filter(w=>w.completed).map(w=>`${w.e}${w.type} ${w.sub}${w.duration?' '+w.duration+'min':''}${w.distance?' '+w.distance+'mi':''}${w.pace?' @'+w.pace:''} [${w.score}/10]`).join(' | ')||'Rest day'}${e.notes?'\n  Notes: '+e.notes:''}`).join('\n\n')}`;
+
+  return `
+    <div class="content">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;color:#1a1a1a;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px">Last 7 Days</div>
+      <div class="stat-grid">
+        ${[['Avg Sleep',avgSleep,'/100','#0077b6'],['Avg Knee',avgKnee,'/10','#2d6a4f'],['Sessions',totalSess,'done','#e85d04'],['Days Out',daysOut(),'to race','#c1121f']].map(([label,val,unit,color])=>`
+          <div class="stat-card">
+            <div class="stat-label">${label}</div>
+            <div class="stat-value" style="color:${color}">${val}<span class="stat-unit">${unit}</span></div>
+          </div>
+        `).join('')}
+      </div>
+      ${Object.keys(tc).length>0?`
+        <div class="breakdown-card">
+          <div class="section-title">Workout Breakdown</div>
+          ${Object.entries(tc).map(([type,data])=>`
+            <div class="breakdown-row">
+              <span style="font-size:20px">${data.e}</span>
+              <div style="flex:1">
+                <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;color:#1a1a1a;text-transform:uppercase">${type}</div>
+                <div class="pip-row">${Array.from({length:data.count}).map(()=>`<div class="pip" style="background:${data.c}"></div>`).join('')}</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:${data.c}">${data.count}x</div>
+                <div style="font-size:10px;color:#aaa">avg ${(data.total/data.count).toFixed(1)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>`:''}
+      <div class="paste-block">
+        <div class="paste-title">📋 Copy & Paste to Claude</div>
+        <div class="paste-text" id="pasteText">${pasteText}</div>
+        <button onclick="copyPaste()" style="margin-top:12px;width:100%;padding:10px;background:#e85d04;color:#fff;border:none;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;cursor:pointer;letter-spacing:1px">
+          Copy to Clipboard
+        </button>
+      </div>
+    </div>`;
+}
+
+function render() {
+  const app = document.getElementById('app');
+  let html = renderHeader() + renderTabs() + '<div style="overflow-y:auto;flex:1">';
+  if(state.view==='today') html += renderToday();
+  else if(state.view==='history') html += renderHistory();
+  else html += renderSummary();
+  html += '</div>';
+  app.innerHTML = html;
+}
+
+// Global handlers
+window.setView = (v) => { state.view=v; render(); };
+window.navigate = navigate;
+window.toggleWorkout = toggleWorkout;
+window.updateField = (key, val) => { update({[key]:val}); };
+window.toggleComplete = (i) => {
+  const w = getEntry(state.currentDate).workouts[i];
+  updateWorkout(i, {...w, completed:!w.completed});
+};
+window.updateWorkoutField = (i, key, val) => {
+  const w = getEntry(state.currentDate).workouts[i];
+  updateWorkout(i, {...w, [key]:val});
+};
+window.goToDate = (d) => { state.currentDate=d; state.view='today'; state.expandedWorkouts={}; render(); };
+window.copyPaste = () => {
+  const text = document.getElementById('pasteText')?.innerText||'';
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn = document.querySelector('#app button[onclick="copyPaste()"]');
+    if(btn){ btn.textContent='✓ Copied!'; setTimeout(()=>{ btn.textContent='Copy to Clipboard'; },2000); }
+  }).catch(()=>{ alert('Copy failed — select text manually'); });
+};
+
+render();
+</script>
+
+
+</body></html>
